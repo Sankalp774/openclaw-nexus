@@ -1,6 +1,12 @@
 # OpenClaw NEXUS
 
+[![check](https://github.com/Sankalp774/openclaw-nexus/actions/workflows/check.yml/badge.svg)](https://github.com/Sankalp774/openclaw-nexus/actions/workflows/check.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![GitHub](https://img.shields.io/badge/github-Sankalp774%2Fopenclaw-nexus-181717?logo=github)](https://github.com/Sankalp774/openclaw-nexus)
+
 > OpenClaw NEXUS is a homelab that turns an old phone, a tablet, and a MacBook into one local agent system: vision, dashboard, and skills on top of OpenClaw.
+
+**Repo:** [github.com/Sankalp774/openclaw-nexus](https://github.com/Sankalp774/openclaw-nexus) · **Issues / roadmap:** [github.com/Sankalp774/openclaw-nexus/issues](https://github.com/Sankalp774/openclaw-nexus/issues)
 
 This is **not another ChatGPT wrapper**. A retired Realme Narzo is the camera, a Pad Go is the kiosk, a MacBook Air M5 runs [OpenClaw](https://github.com/openclaw/openclaw) and a local 20B model, and a Vivobook can help with a second local model. You talk to it from the daily phone on WhatsApp. The daily phone is **control only** — it never becomes a camera node.
 
@@ -115,6 +121,30 @@ Integration, not a model-from-scratch claim:
 | OpenClaw itself | [github.com/openclaw/openclaw](https://github.com/openclaw/openclaw) |
 
 Do **not** copy: model weights, room photo archives, `.env`, WhatsApp sessions, Tailscale auth keys, or `~/.openclaw/openclaw.json`.
+
+## Repo layout
+
+```
+openclaw-nexus/
+├── README.md
+├── LICENSE                 # MIT
+├── Makefile                # make check | snapshot | status | dashboard
+├── docs/                   # architecture, hardware, network, safety, demo
+├── skills/narzo-vision/    # original skill
+├── dashboard/              # Pad Go kiosk (static HTML)
+├── scripts/                # snapshot, 5-min loop, status
+├── diagrams/
+└── assets/screenshots/     # UI only — no room photos
+```
+
+```bash
+git clone git@github.com:Sankalp774/openclaw-nexus.git
+cd openclaw-nexus
+make check
+make dashboard    # Pad UI at http://127.0.0.1:8765
+```
+
+Roadmap lives in [GitHub Issues](https://github.com/Sankalp774/openclaw-nexus/issues). How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md). Changelog: [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

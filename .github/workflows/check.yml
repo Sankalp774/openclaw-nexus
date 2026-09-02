@@ -1,0 +1,29 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bash syntax
+        run: |
+          bash -n scripts/snapshot.sh
+          bash -n scripts/capture-loop.sh
+          bash -n scripts/status.sh
+      - name: Python syntax
+        run: python3 -m py_compile skills/narzo-vision/scripts/describe_image.py
+      - name: Required files
+        run: |
+          test -f README.md
+          test -f LICENSE
+          test -f skills/narzo-vision/SKILL.md
+          test -f dashboard/index.html
+          test -f diagrams/nexus-overview.png

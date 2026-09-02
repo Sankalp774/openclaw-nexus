@@ -1,0 +1,34 @@
+name: Idea
+description: A skill, dashboard, or hardware path you want in NEXUS.
+title: "[idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What
+      placeholder: Google Home voice, local VLM instead of Gemini, second camera, …
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs here
+      description: NEXUS is leftover-device homelab around OpenClaw. Not a cloud SaaS.
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device it would use
+      options:
+        - Narzo (vision)
+        - Pad Go (dashboard)
+        - MacBook (OpenClaw)
+        - Vivobook (helper model)
+        - Google Home (voice)
+        - Daily phone (control only — not a camera)
+        - Network / Tailscale
+        - Docs
+    validations:
+      required: true

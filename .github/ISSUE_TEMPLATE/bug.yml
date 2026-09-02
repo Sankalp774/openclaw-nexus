@@ -1,0 +1,40 @@
+name: Bug
+description: Something in NEXUS (skill, dashboard, scripts, docs) is wrong.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repo is an **extension** of OpenClaw, not a fork.
+        If the gateway itself is broken, open the issue on [openclaw/openclaw](https://github.com/openclaw/openclaw).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      placeholder: Dashboard iframe blank, snapshot.sh 404, skill not found, …
+    validations:
+      required: true
+  - type: textarea
+    id: expect
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps
+      placeholder: |
+        1. cp .env.example .env
+        2. ./scripts/status.sh
+        3. …
+    validations:
+      required: true
+  - type: checkboxes
+    id: secrets
+    attributes:
+      label: Secrets
+      options:
+        - label: I did not paste Tailscale keys, WhatsApp tokens, .env, room photos, or openclaw.json
+          required: true
