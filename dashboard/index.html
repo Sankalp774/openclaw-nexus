@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NEXUS — Pad dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="mark">NX</div>
+        <div>
+          <h1>OpenClaw NEXUS</h1>
+          <p class="tagline">Pad Go kiosk · Narzo vision · local agent</p>
+        </div>
+      </div>
+      <div class="pills">
+        <span class="pill on" id="pill-cam">camera: idle</span>
+        <span class="pill" id="pill-loop">loop: off</span>
+        <span class="pill warn">daily phone = control only</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Live feed</h2>
+        <div class="stage" id="stage">
+          <p class="placeholder">
+            Live MJPEG from IP Webcam.<br />
+            Set <code>cameraBase</code> in <code>config.js</code>
+            (copy <code>config.example.js</code>).<br />
+            Example: <code>http://narzo:8080/video</code>
+          </p>
+        </div>
+        <div class="actions">
+          <button id="btn-live" type="button">Live</button>
+          <button id="btn-snap" class="secondary" type="button">Snap</button>
+          <button id="btn-describe" class="secondary" type="button">Describe</button>
+          <button id="btn-loop" class="ghost" type="button">5-min loop</button>
+        </div>
+        <p class="hint">
+          Snap loads <code>/shot.jpg</code> in this page. Describe does not call
+          a cloud API from the browser — it copies the OpenClaw skill command.
+          CORS may block fetch; <code>./scripts/snapshot.sh</code> on the MacBook
+          always works.
+        </p>
+        <pre class="log" id="log">ready.</pre>
+      </section>
+
+      <section class="card">
+        <h2>Last stills</h2>
+        <div class="thumbs" id="thumbs">
+          <div class="thumb">no still yet</div>
+          <div class="thumb">no still yet</div>
+          <div class="thumb">no still yet</div>
+          <div class="thumb">no still yet</div>
+        </div>
+        <h2>Skill</h2>
+        <p class="hint">
+          On the MacBook, from the repo root:
+        </p>
+        <pre class="log" id="cmd">python3 skills/narzo-vision/scripts/describe_image.py</pre>
+      </section>
+    </div>
+
+    <footer>
+      Built as an extension of
+      <a href="https://github.com/openclaw/openclaw">OpenClaw</a>,
+      not a fork. Stills stay local. See
+      <a href="../docs/safety.md">safety.md</a>.
+    </footer>
+  </div>
+  <script src="config.example.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
