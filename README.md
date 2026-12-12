@@ -1,7 +1,5 @@
 # OpenClaw NEXUS
 
-![openclaw-nexus project poster](docs/artwork/project-poster.png)
-
 [![check](https://github.com/Sankalp774/openclaw-nexus/actions/workflows/check.yml/badge.svg)](https://github.com/Sankalp774/openclaw-nexus/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![GitHub](https://img.shields.io/badge/github-Sankalp774%2Fopenclaw-nexus-181717?logo=github)](https://github.com/Sankalp774/openclaw-nexus)
